@@ -1,0 +1,86 @@
+#include <iostream>
+#include <cmath>
+#include <limits>
+
+using namespace std;
+
+void clearInput() {
+    cin.clear();
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+}
+
+int main() {
+    setlocale(LC_ALL, "Russian");
+
+    double num1, num2, result;
+    char op;
+    char choice;
+
+    do {
+        cout << "\n=== КАЛЬКУЛЯТОР ===" << endl;
+        
+        cout << "Введите первое число: ";
+        while (!(cin >> num1)) {
+            cout << "Ошибка! Введите корректное число: ";
+            clearInput();
+        }
+
+        cout << "Выберите операцию (+, -, *, /, %, ^): ";
+        cin >> op;
+
+        cout << "Введите второе число: ";
+        while (!(cin >> num2)) {
+            cout << "Ошибка! Введите корректное число: ";
+            clearInput();
+        }
+
+        bool validOperation = true;
+
+        switch (op) {
+            case '+':
+                result = num1 + num2;
+                break;
+            case '-':
+                result = num1 - num2;
+                break;
+            case '*':
+                result = num1 * num2;
+                break;
+            case '/':
+                if (num2 == 0) {
+                    cout << "Ошибка: деление на ноль невозможно!" << endl;
+                    validOperation = false;
+                } else {
+                    result = num1 / num2;
+                }
+                break;
+            case '%':
+                if (static_cast<int>(num2) == 0) {
+                    cout << "Ошибка: деление на ноль невозможно!" << endl;
+                    validOperation = false;
+                } else {
+                    result = static_cast<int>(num1) % static_cast<int>(num2);
+                }
+                break;
+            case '^':
+                result = pow(num1, num2);
+                break;
+            default:
+                cout << "Ошибка: неизвестная операция '" << op << "'" << endl;
+                validOperation = false;
+                break;
+        }
+
+        if (validOperation) {
+            cout << "Результат: " << num1 << " " << op << " " << num2 << " = " << result << endl;
+        }
+
+        cout << "\nПродолжить вычисления? (y/n): ";
+        cin >> choice;
+        clearInput();
+
+    } while (choice == 'y' || choice == 'Y');
+
+    cout << "Работа завершена." << endl;
+    return 0;
+}
